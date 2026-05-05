@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ ElectroMart</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amazon-dark: #131921;
+  --amazon-mid: #232f3e;
+  --amazon-yellow: #ffd814;
+  --amazon-orange: #febd69;
+  --amazon-light: #eaeded;
+  --amazon-blue: #007185;
+  --code-bg: #0d1117;
+  --code-border: #30363d;
+  --code-text: #c9d1d9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--amazon-light);
+  min-height: 100vh;
+}
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: var(--amazon-dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid transparent;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: border-color 0.2s;
+}
+.logo:hover { border-color: white; }
+
+.logo span { color: var(--amazon-orange); }
+
+.search-box {
+  flex: 1;
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 700px;
+}
+
+.search-box select {
+  background: #f3f3f3;
+  border: none;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+  border-right: 1px solid #ccc;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-box button {
+  background: var(--amazon-orange);
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.2s;
+}
+.search-box button:hover { background: var(--amazon-yellow); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.nav-link {
+  color: white;
+  cursor: pointer;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  transition: border-color 0.2s;
+}
+.nav-link:hover { border-color: white; }
+
+.nav-link strong { display: block; font-size: 15px; }
+
+.cart-btn {
+  color: white;
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid transparent;
+  padding: 4px 8px;
+  border-radius: 3px;
+  transition: border-color 0.2s;
+}
+.cart-btn:hover { border-color: white; }
+.cart-btn span { font-size: 14px; font-weight: 700; color: var(--amazon-orange); }
+
+/* ── SUBNAV ── */
+.subnav {
+  background: var(--amazon-mid);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 20px;
+  font-size: 13px;
+  overflow-x: auto;
+}
+.subnav-link {
+  cursor: pointer;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+.subnav-link:hover { border-color: white; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.55) 0%, transparent 60%);
+  display: flex;
+  align-items: center;
+  padding: 40px;
+}
+.hero-text h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 42px;
+  color: white;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.hero-text p {
+  color: #ffe;
+  margin: 10px 0 20px;
+  font-size: 16px;
+}
+.hero-btn {
+  background: var(--amazon-yellow);
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s, transform 0.15s;
+}
+.hero-btn:hover { background: var(--amazon-orange); transform: scale(1.03); }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+.section-header h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  color: #111;
+}
+.see-all {
+  color: var(--amazon-blue);
+  font-size: 13px;
+  cursor: pointer;
+}
+.see-all:hover { text-decoration: underline; color: #c7511f; }
+
+/* ── PRODUCTS GRID ── */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  padding: 8px 20px 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.18); transform: translateY(-2px); }
+
+.card-img-wrap {
+  height: 170px;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.card:hover .card-img-wrap img { transform: scale(1.05); }
+
+.card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+.card-body h3 { font-size: 15px; color: #0f1111; margin-bottom: 4px; }
+.card-rating { color: #c45500; font-size: 12px; margin-bottom: 4px; }
+.card-price { font-size: 18px; font-weight: 700; color: #0f1111; margin-bottom: 2px; }
+.card-price small { font-size: 11px; font-weight: 400; color: #555; vertical-align: top; margin-top: 3px; display: inline-block; }
+.card-delivery { font-size: 12px; color: #007600; margin-bottom: 10px; }
+.card-btn {
+  margin-top: auto;
+  background: var(--amazon-yellow);
+  border: none;
+  border-radius: 20px;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+}
+.card-btn:hover { background: var(--amazon-orange); }
+.card-btn.shop-btn {
+  background: #ff9900;
+  color: white;
+}
+.card-btn.shop-btn:hover { background: #e68a00; }
+
+/* ── BANNER ── */
+.promo-banner {
+  margin: 0 20px 20px;
+  background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+  border-radius: 8px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: white;
+}
+.promo-banner h3 { font-family: 'Rajdhani', sans-serif; font-size: 26px; }
+.promo-banner p { color: #aaa; font-size: 14px; margin-top: 4px; }
+.promo-btn {
+  background: var(--amazon-yellow);
+  border: none;
+  padding: 10px 24px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.promo-btn:hover { background: var(--amazon-orange); }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--amazon-mid);
+  color: #ddd;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.footer a { color: var(--amazon-orange); cursor: pointer; }
+
+/* ══════════════════════════════════════════
+   CODE VIEWER PAGE
+══════════════════════════════════════════ */
+#code-page {
+  background: var(--code-bg);
+  min-height: 100vh;
+}
+
+.code-navbar {
+  background: #161b22;
+  border-bottom: 2px solid var(--amazon-orange);
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.code-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--amazon-orange);
+}
+
+.code-back-btn {
+  background: var(--amazon-orange);
+  color: #131921;
+  border: none;
+  padding: 7px 18px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.code-back-btn:hover { background: var(--amazon-yellow); }
+
+.code-search {
+  flex: 1;
+  max-width: 320px;
+  margin-left: auto;
+  background: #21262d;
+  border: 1px solid var(--code-border);
+  color: var(--code-text);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.code-search:focus { border-color: var(--amazon-orange); }
+
+.code-header {
+  background: linear-gradient(135deg, #161b22 0%, #1c2333 100%);
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--code-border);
+}
+.code-header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  color: var(--amazon-orange);
+  margin-bottom: 4px;
+}
+.code-header p { color: #8b949e; font-size: 13px; font-family: monospace; }
+
+.code-filters {
+  background: #161b22;
+  border-bottom: 1px solid var(--code-border);
+  padding: 10px 32px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filter-tag {
+  background: #21262d;
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: monospace;
+}
+.filter-tag:hover, .filter-tag.active {
+  background: var(--amazon-orange);
+  color: #131921;
+  border-color: var(--amazon-orange);
+  font-weight: 700;
+}
+
+.code-container {
+  padding: 24px 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.proj-card {
+  background: #161b22;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.proj-card:hover {
+  border-color: var(--amazon-orange);
+  box-shadow: 0 0 20px rgba(254,189,105,0.08);
+}
+
+.proj-head {
+  background: #1c2333;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--code-border);
+}
+.proj-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--amazon-orange);
+  flex: 1;
+}
+.lang-tag {
+  background: #21262d;
+  border: 1px solid var(--code-border);
+  color: #58a6ff;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-family: monospace;
+}
+.copy-all-btn {
+  background: #21262d;
+  color: #8b949e;
+  border: 1px solid var(--code-border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: monospace;
+  transition: all 0.2s;
+}
+.copy-all-btn:hover { background: var(--amazon-orange); color: #131921; border-color: var(--amazon-orange); }
+.copy-all-btn.copied { background: #238636; color: white; border-color: #238636; }
+
+.file-block { border-top: 1px solid var(--code-border); }
+.file-label {
+  background: #0d1117;
+  padding: 8px 20px;
+  font-size: 12px;
+  color: #8b949e;
+  border-bottom: 1px solid #21262d;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+}
+.file-label .fname { color: #e6edf3; font-weight: 600; }
+.file-copy-btn {
+  margin-left: auto;
+  background: #21262d;
+  color: #8b949e;
+  border: 1px solid var(--code-border);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: monospace;
+  transition: all 0.2s;
+}
+.file-copy-btn:hover { background: var(--amazon-yellow); color: #131921; }
+.file-copy-btn.copied { background: #238636; color: white; }
+
+.code-pre {
+  margin: 0;
+  padding: 16px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--code-text);
+  overflow-x: auto;
+  white-space: pre;
+  background: #0d1117;
+  tab-size: 4;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px;
+  color: #8b949e;
+  font-size: 16px;
+}
+
+/* ── CART BADGE ── */
+.cart-count {
+  background: #e31c1c;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 5px;
+  margin-left: 2px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #232f3e;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  border-left: 4px solid var(--amazon-yellow);
+  transition: transform 0.3s;
+  z-index: 999;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — ELECTRICITY STORE
+════════════════════════════════════════ -->
+<div id="store-page" class="page active">
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo" onclick="goTo('store-page')">⚡ Electro<span>Mart</span></div>
+    <div class="search-box">
+      <select>
+        <option>All</option>
+        <option>Electrical</option>
+        <option>Lighting</option>
+        <option>Wiring</option>
+        <option>Fans</option>
+      </select>
+      <input type="text" placeholder="Search ElectroMart...">
+      <button>🔍</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-link">
+        <div style="font-size:11px;color:#ccc">Hello, User</div>
+        <strong>Account &amp; Lists ▾</strong>
+      </div>
+      <div class="nav-link">
+        <div style="font-size:11px;color:#ccc">Returns</div>
+        <strong>&amp; Orders</strong>
+      </div>
+      <div class="cart-btn" onclick="showToast('🛒 Cart opened!')">
+        🛒 <span id="cart-num">0</span>
+        <span style="font-size:14px;font-weight:700">Cart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBNAV -->
+  <div class="subnav">
+    <div class="subnav-link">☰ All</div>
+    <div class="subnav-link">Today's Deals</div>
+    <div class="subnav-link">Customer Service</div>
+    <div class="subnav-link">Electrical Supplies</div>
+    <div class="subnav-link">LED Lighting</div>
+    <div class="subnav-link">Switches & Boards</div>
+    <div class="subnav-link">Cables & Wires</div>
+    <div class="subnav-link">Fans & AC</div>
+    <div class="subnav-link">New Arrivals</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80"
+      alt="Electrical products" onerror="this.src='https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=1400&q=80'">
+    <div class="hero-overlay">
+      <div class="hero-text">
+        <h1>Power Your<br>World ⚡</h1>
+        <p>Top electrical products at unbeatable prices</p>
+        <button class="hero-btn" onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION HEADER -->
+  <div class="section-header">
+    <h2>⚡ Featured Electrical Products</h2>
+    <span class="see-all">See all deals →</span>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="products">
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=400&q=80" alt="LED Bulb"
+          onerror="this.src='https://via.placeholder.com/400x300?text=LED+Bulb'">
+      </div>
+      <div class="card-body">
+        <h3>Philips LED Bulb 9W</h3>
+        <div class="card-rating">★★★★☆ (1,204)</div>
+        <div class="card-price"><small>₹</small>100</div>
+        <div class="card-delivery">✅ Free delivery by Tomorrow</div>
+        <button class="card-btn" onclick="addToCart('LED Bulb')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=80" alt="Switch Board"
+          onerror="this.src='https://via.placeholder.com/400x300?text=Switch+Board'">
+      </div>
+      <div class="card-body">
+        <h3>Havells Switch Board 6A</h3>
+        <div class="card-rating">★★★★★ (892)</div>
+        <div class="card-price"><small>₹</small>250</div>
+        <div class="card-delivery">✅ Free delivery by Tomorrow</div>
+        <button class="card-btn" onclick="addToCart('Switch Board')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80" alt="Electric Wire"
+          onerror="this.src='https://via.placeholder.com/400x300?text=Electric+Wire'">
+      </div>
+      <div class="card-body">
+        <h3>Finolex Electric Wire 1.5sq (90m)</h3>
+        <div class="card-rating">★★★★☆ (2,310)</div>
+        <div class="card-price"><small>₹</small>500</div>
+        <div class="card-delivery">✅ Free delivery in 2 days</div>
+        <button class="card-btn" onclick="addToCart('Electric Wire')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1645569426804-c4e9a0c1c680?w=400&q=80" alt="Ceiling Fan"
+          onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'">
+      </div>
+      <div class="card-body">
+        <h3>Crompton Ceiling Fan 48"</h3>
+        <div class="card-rating">★★★★★ (4,567)</div>
+        <div class="card-price"><small>₹</small>1,500</div>
+        <div class="card-delivery">✅ Free delivery by Tomorrow</div>
+        <button class="card-btn shop-btn" onclick="goTo('code-page')">📄 View Code &amp; Shop</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400&q=80" alt="Extension Board"
+          onerror="this.src='https://via.placeholder.com/400x300?text=Extension+Board'">
+      </div>
+      <div class="card-body">
+        <h3>Anchor Extension Board 4 Socket</h3>
+        <div class="card-rating">★★★★☆ (3,102)</div>
+        <div class="card-price"><small>₹</small>349</div>
+        <div class="card-delivery">✅ Free delivery by Tomorrow</div>
+        <button class="card-btn" onclick="addToCart('Extension Board')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=400&q=80" alt="Solar Panel"
+          onerror="this.src='https://via.placeholder.com/400x300?text=Solar+Panel'">
+      </div>
+      <div class="card-body">
+        <h3>Loom Solar Panel 40W</h3>
+        <div class="card-rating">★★★★☆ (780)</div>
+        <div class="card-price"><small>₹</small>2,499</div>
+        <div class="card-delivery">✅ Free delivery in 3 days</div>
+        <button class="card-btn" onclick="addToCart('Solar Panel')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&q=80" alt="MCB"
+          onerror="this.src='https://via.placeholder.com/400x300?text=MCB'">
+      </div>
+      <div class="card-body">
+        <h3>Schneider MCB 32A Single Pole</h3>
+        <div class="card-rating">★★★★★ (1,890)</div>
+        <div class="card-price"><small>₹</small>180</div>
+        <div class="card-delivery">✅ Free delivery by Tomorrow</div>
+        <button class="card-btn" onclick="addToCart('MCB')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&q=80" alt="Inverter"
+          onerror="this.src='https://via.placeholder.com/400x300?text=Inverter'">
+      </div>
+      <div class="card-body">
+        <h3>Luminous Inverter 850VA</h3>
+        <div class="card-rating">★★★★☆ (6,210)</div>
+        <div class="card-price"><small>₹</small>5,499</div>
+        <div class="card-delivery">✅ Free delivery in 2 days</div>
+        <button class="card-btn" onclick="addToCart('Inverter')">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <div>
+      <h3>🔧 Android Code Reference Library</h3>
+      <p>Explore our complete Android project code — Layouts, CRUD, Notifications & more</p>
+    </div>
+    <button class="promo-btn" onclick="goTo('code-page')">📄 contect us →</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2025 ⚡ ElectroMart · Made in India 🇮🇳 · <span onclick="goTo('code-page')" style="color:var(--amazon-orange);cursor:pointer">Code Library</span></p>
+  </div>
+
+</div><!-- end store-page -->
+
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — CODE VIEWER
+════════════════════════════════════════ -->
+<div id="code-page" class="page">
+
+  <div class="code-navbar">
+    <div class="code-logo">⚡ ElectroMart</div>
+    <button class="code-back-btn" onclick="goTo('store-page')">← Back to Store</button>
+    <input class="code-search" type="text" placeholder="Search code..." oninput="searchCode(this.value)">
+  </div>
+
+  <div class="code-header">
+    <h1>📄 Android Code Reference</h1>
+    <p>// All projects from code.txt — click Copy to grab any file</p>
+  </div>
+
+  <div class="code-filters" id="code-filters">
+    <button class="filter-tag active" onclick="filterCode('all',this)">All Projects</button>
+    <button class="filter-tag" onclick="filterCode('xml',this)">XML Layout</button>
+    <button class="filter-tag" onclick="filterCode('kotlin',this)">Kotlin</button>
+    <button class="filter-tag" onclick="filterCode('db',this)">Database</button>
+    <button class="filter-tag" onclick="filterCode('ui',this)">UI/Widgets</button>
+  </div>
+
+  <div class="code-container" id="code-container"></div>
+  <div class="no-results" id="no-results" style="display:none">🔍 No results found.</div>
+
+</div><!-- end code-page -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Page Navigation ────────────────────────────────────────────────────────
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+// ── Cart ──────────────────────────────────────────────────────────────────
+var cartCount = 0;
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cart-num').textContent = cartCount;
+  showToast('✅ ' + name + ' added to cart!');
+}
+
+// ══════════════════════════════════════════
+// CODE DATA (full code.txt content)
+// ══════════════════════════════════════════
+var projects = [
+{
+  title: "1. RELATIVE LAYOUT PROJECT",
+  tags: ["xml","kotlin","ui"],
+  files: [
+    {
+      name: "AndroidManifest.xml",
+      icon: "📋",
+      code: `<manifest package="com.example.relative"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:label="Relative Demo">
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`
+    },
+    {
+      name: "activity_main.xml",
+      icon: "🖼",
+      code: `<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/t1"
+        android:text="Enter Name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/et"
+        android:layout_below="@id/t1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/b1"
+        android:text="Submit"
+        android:layout_below="@id/et"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/t2"
+        android:layout_below="@id/b1"
+        android:text=""
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</RelativeLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.relative
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.et)
+        val btn = findViewById<Button>(R.id.b1)
+        val tv = findViewById<TextView>(R.id.t2)
+
+        btn.setOnClickListener {
+            tv.text = "Hello " + et.text.toString()
+        }
+    }
+}`
+    }
+  ]
+},
+{
+  title: "2. TABLE LAYOUT PROJECT",
+  tags: ["xml","kotlin","ui"],
+  files: [
+    {
+      name: "activity_main.xml",
+      icon: "🖼",
+      code: `<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:stretchColumns="*"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TableRow>
+        <TextView android:text="Name"/>
+        <TextView android:text="Age"/>
+    </TableRow>
+
+    <TableRow>
+        <TextView android:text="Shyam"/>
+        <TextView android:text="20"/>
+    </TableRow>
+</TableLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.table
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+}`
+    }
+  ]
+},
+{
+  title: "3. NOTIFICATION PROJECT",
+  tags: ["xml","kotlin","ui"],
+  files: [
+    {
+      name: "res/layout/activity_main.xml",
+      icon: "🖼",
+      code: `<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btnNotify"
+        android:text="Show Notification"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.notification
+
+import android.app.*
+import android.os.*
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.NotificationCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val channelId = "demo"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btn = findViewById<Button>(R.id.btnNotify)
+
+        // Create channel
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId, "Demo", NotificationManager.IMPORTANCE_DEFAULT
+            )
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+        }
+
+        btn.setOnClickListener {
+            val builder = NotificationCompat.Builder(this, channelId)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Notification")
+                .setContentText("Hello Shyam")
+
+            val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            manager.notify(1, builder.build())
+        }
+    }
+}`
+    }
+  ]
+},
+{
+  title: "4. DIALOG BOX PROJECT",
+  tags: ["xml","kotlin","ui"],
+  files: [
+    {
+      name: "res/layout/activity_main.xml",
+      icon: "🖼",
+      code: `<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btnDialog"
+        android:text="Open Dialog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.dialog
+
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.*
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btn = findViewById<Button>(R.id.btnDialog)
+
+        btn.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Exit")
+                .setMessage("Are you sure?")
+                .setPositiveButton("Yes") { _, _ -> finish() }
+                .setNegativeButton("No", null)
+                .show()
+        }
+    }
+}`
+    }
+  ]
+},
+{
+  title: "6. CRUD PROJECT (SQLite)",
+  tags: ["xml","kotlin","db"],
+  files: [
+    {
+      name: "res/layout/activity_main.xml",
+      icon: "🖼",
+      code: `<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/etName"
+        android:hint="Enter Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:text="Add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnShow"
+        android:text="Show Data"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tvData"
+        android:text=""
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.crud
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var db: DBHelper
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.etName)
+        val btnAdd = findViewById<Button>(R.id.btnAdd)
+        val btnShow = findViewById<Button>(R.id.btnShow)
+        val tv = findViewById<TextView>(R.id.tvData)
+
+        db = DBHelper(this)
+
+        btnAdd.setOnClickListener {
+            db.insert(et.text.toString())
+            Toast.makeText(this, "Inserted", Toast.LENGTH_SHORT).show()
+        }
+
+        btnShow.setOnClickListener {
+            val cursor = db.getAll()
+            val data = StringBuilder()
+            while (cursor.moveToNext()) {
+                data.append(cursor.getString(1)).append("\n")
+            }
+            tv.text = data.toString()
+        }
+    }
+}`
+    },
+    {
+      name: "DBHelper.kt",
+      icon: "🗄",
+      code: `package com.example.crud
+
+import android.content.*
+import android.database.Cursor
+import android.database.sqlite.*
+
+class DBHelper(context: Context) :
+    SQLiteOpenHelper(context, "DB", null, 1) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+
+    fun insert(name: String) {
+        val db = writableDatabase
+        val cv = ContentValues()
+        cv.put("name", name)
+        db.insert("user", null, cv)
+    }
+
+    fun getAll(): Cursor {
+        return readableDatabase.rawQuery("SELECT * FROM user", null)
+    }
+}`
+    }
+  ]
+},
+{
+  title: "8. TEXT TO SPEECH PROJECT",
+  tags: ["xml","kotlin","ui"],
+  files: [
+    {
+      name: "activity_main.xml",
+      icon: "🖼",
+      code: `<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText android:id="@+id/et"/>
+    <Button android:id="@+id/speak" android:text="Speak"/>
+</LinearLayout>`
+    },
+    {
+      name: "MainActivity.kt",
+      icon: "🟣",
+      code: `package com.example.tts
+
+import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import java.util.*
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var tts: TextToSpeech
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.et)
+        val btn = findViewById<Button>(R.id.speak)
+
+        tts = TextToSpeech(this) {
+            tts.language = Locale.ENGLISH
+        }
+
+        btn.setOnClickListener {
+            tts.speak(et.text.toString(), TextToSpeech.QUEUE_FLUSH, null, null)
+        }
+    }
+}`
+    }
+  ]
+}
+];
+
+// ── Render code projects ──────────────────────────────────────────────────
+function renderProjects(list) {
+  var container = document.getElementById('code-container');
+  var noRes = document.getElementById('no-results');
+
+  if (!list.length) {
+    container.innerHTML = '';
+    noRes.style.display = 'block';
+    return;
+  }
+  noRes.style.display = 'none';
+
+  container.innerHTML = list.map(function(proj, pi) {
+    var filesHtml = proj.files.map(function(file, fi) {
+      var safe = file.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return '<div class="file-block">' +
+        '<div class="file-label">' +
+          '<span>' + file.icon + '</span>' +
+          '<span class="fname">' + file.name + '</span>' +
+          '<button class="file-copy-btn" id="fcb-' + pi + '-' + fi + '" onclick="copyFile(' + pi + ',' + fi + ')">Copy</button>' +
+        '</div>' +
+        '<pre class="code-pre">' + safe + '</pre>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="proj-card" data-tags="' + proj.tags.join(',') + '" data-title="' + proj.title.toLowerCase() + '">' +
+      '<div class="proj-head">' +
+        '<span class="proj-title">✅ ' + proj.title + '</span>' +
+        '<span class="lang-tag">' + proj.files.length + ' files</span>' +
+        '<button class="copy-all-btn" id="cab-' + pi + '" onclick="copyAll(' + pi + ')">📋 Copy All</button>' +
+      '</div>' +
+      filesHtml +
+    '</div>';
+  }).join('');
+}
+
+function copyFile(pi, fi) {
+  var code = projects[pi].files[fi].code;
+  navigator.clipboard.writeText(code).then(function() {
+    var btn = document.getElementById('fcb-' + pi + '-' + fi);
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function copyAll(pi) {
+  var text = projects[pi].files.map(function(f){ return '// ── ' + f.name + ' ──\n' + f.code; }).join('\n\n');
+  navigator.clipboard.writeText(text).then(function() {
+    var btn = document.getElementById('cab-' + pi);
+    btn.textContent = '✅ All Copied!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = '📋 Copy All'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function filterCode(tag, btn) {
+  document.querySelectorAll('.filter-tag').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  if (tag === 'all') { renderProjects(projects); return; }
+  renderProjects(projects.filter(function(p){ return p.tags.includes(tag); }));
+}
+
+function searchCode(q) {
+  q = q.toLowerCase();
+  if (!q) { renderProjects(projects); return; }
+  renderProjects(projects.filter(function(p){
+    return p.title.toLowerCase().includes(q) ||
+           p.files.some(function(f){ return f.name.toLowerCase().includes(q) || f.code.toLowerCase().includes(q); });
+  }));
+}
+
+// Initial render
+renderProjects(projects);
+</script>
+</body>
+</html>
